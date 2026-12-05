@@ -36,3 +36,26 @@ if (portraitPicker && profilePhoto) {
     });
   });
 }
+
+const copyWechat = document.querySelector('[data-copy-wechat]');
+const wechatCopyStatus = document.querySelector('#wechat-copy-status');
+if (copyWechat && wechatCopyStatus && navigator.clipboard?.writeText) {
+  copyWechat.hidden = false;
+  let resetCopyLabel;
+  copyWechat.addEventListener('click', async () => {
+    clearTimeout(resetCopyLabel);
+    copyWechat.disabled = true;
+    wechatCopyStatus.textContent = '';
+    try {
+      await navigator.clipboard.writeText(copyWechat.dataset.copyWechat);
+      copyWechat.textContent = 'Copied';
+      wechatCopyStatus.textContent = 'WeChat ID copied.';
+    } catch {
+      copyWechat.textContent = 'Copy';
+      wechatCopyStatus.textContent = 'Could not copy. Select the WeChat ID to copy it manually.';
+    } finally {
+      copyWechat.disabled = false;
+      resetCopyLabel = setTimeout(() => { copyWechat.textContent = 'Copy'; }, 2000);
+    }
+  });
+}
