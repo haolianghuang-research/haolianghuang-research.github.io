@@ -624,25 +624,25 @@
       "detail": "Final grade: 85/100"
     }
   ],
-  "skills": [
-    "Python",
-    "C++",
-    "PyTorch",
-    "ROS",
-    "MuJoCo",
-    "Docker",
-    "Linux",
-    "Slurm",
-    "VLA / WAM",
-    "Diffusion models",
-    "Reinforcement learning",
-    "Agent workflows",
-    "Robot data pipelines",
-    "Distributed GPU training",
-    "LoRA",
-    "3D vision"
+  "skill_groups": [
+    {
+      "title": "Embodied AI",
+      "items": ["Reinforcement Learning", "VLA", "World-Action Models (WAM)", "Robot In-Context Learning", "Agentic Manipulation"]
+    },
+    {
+      "title": "Robotics and Vision",
+      "items": ["ROS", "MuJoCo", "Robotics", "Robotic Manipulation", "Whole-Body Locomotion", "6D Object Pose Estimation", "3D/4D Vision"]
+    },
+    {
+      "title": "Agent and Data Engineering",
+      "items": ["Agent Architecture Design", "Automated Data Generation and Processing", "RUA & RSI Design"]
+    },
+    {
+      "title": "Development and Training",
+      "items": ["Python", "C++", "PyTorch", "Distributed GPU Training", "Slurm", "Docker", "Linux"]
+    }
   ],
-  "languages": "English (advanced) · German (intermediate)",
+  "languages": "English (Advanced) · German (Intermediate)",
   "research_interests": [
     "Vision–language–action models",
     "World–action models",

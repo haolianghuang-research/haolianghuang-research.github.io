@@ -95,7 +95,12 @@ for p in c['projects']:
     <p class="meta">{e(p['dates'])}</p><p class="organization">{e(p['organization'])}</p><p>{e(p['description'])}</p><div class="tags">{tags}</div>{actions}</div></article>'''
 education = ''.join(f'''<article class="education-item"><p class="education-year">{e(a['year'])}</p><h3>{e(a['degree'])}</h3><p>{e(a['school'])}</p><p class="meta">{e(a['detail'])}</p></article>''' for a in c['education'])
 project_filters = ''.join(f'<button type="button" data-filter="{e(category["id"])}" aria-pressed="{str(category["id"] == "all").lower()}">{e(category["label"])}</button>' for category in c['project_categories'])
-skills = ''.join(f'<span>{e(s)}</span>' for s in c['skills'])
+skills = ''.join(
+    f'<div class="skill-group"><h3>{e(group["title"])}</h3><div class="skills">'
+    + ''.join(f'<span>{e(item)}</span>' for item in group['items'])
+    + '</div></div>'
+    for group in c['skill_groups']
+)
 interests = ''.join(f'<li>{e(s)}</li>' for s in c['research_interests'])
 cvs = ''.join(f'''<a class="cv-download" href="assets/{e(v['file'])}"><strong>{e(v['title'])}</strong><span>{e(v['detail'])} · PDF</span></a>''' for v in c['cv_downloads'])
 html = f'''<!doctype html>
@@ -119,7 +124,7 @@ html = f'''<!doctype html>
 <section class="section" id="experience" aria-labelledby="experience-heading"><div class="section-title"><div><p class="eyebrow">Research &amp; industry</p><h2 id="experience-heading">Experience</h2></div></div><p class="section-description">Student research roles, an industry internship, and ongoing collaborations at TUM and LMU.</p><div class="experience-grid">{experience}</div></section>
 <section class="section" id="projects" aria-labelledby="projects-heading"><div class="section-title"><div><p class="eyebrow">Further work</p><h2 id="projects-heading">Project archive</h2></div><span id="project-count" aria-live="polite">{len(c['projects'])} projects</span></div><p class="section-description">Research, competition, course and industry projects across robotics, vision, autonomous driving, language, foundation models and software. Each page describes the methods, data and my role.</p><div class="filters" role="group" aria-label="Filter projects by research area" hidden>{project_filters}</div><div class="projects">{projects}</div></section>
 <section class="section" id="education" aria-labelledby="education-heading"><div class="section-title"><div><p class="eyebrow">Academic background</p><h2 id="education-heading">Education</h2></div></div><div class="education-list">{education}</div></section>
-<section class="section skills-section" id="skills" aria-labelledby="skills-heading"><div><h2 id="skills-heading">Technical skills</h2><div class="skills">{skills}</div></div><div><h2>Languages</h2><p>{e(c['languages'])}</p></div></section>
+<section class="section skills-section" id="skills" aria-labelledby="skills-heading"><div><h2 id="skills-heading">Technical skills</h2><div class="skill-groups">{skills}</div></div><div><h2>Languages</h2><p>{e(c['languages'])}</p></div></section>
 <section class="section cv-section" id="cv" aria-labelledby="cv-heading"><div class="section-title"><div><p class="eyebrow">November 2026</p><h2 id="cv-heading">Curriculum vitae</h2></div></div><p class="section-description">A complete research and project CV, plus focused English and Chinese versions for embodied AI and robotics roles.</p><div class="cv-downloads">{cvs}</div></section>
 <section class="contact-section" id="contact" aria-labelledby="contact-heading"><div><p class="eyebrow">Research &amp; collaboration</p><h2 id="contact-heading">Let’s talk robotics.</h2></div><div class="contact-methods"><a class="contact-email" href="mailto:{e(c['email'])}">{e(c['email'])}</a><div class="wechat-contact"><p>WeChat: <span class="wechat-id">{e(c['wechat'])}</span></p><button class="copy-wechat" type="button" data-copy-wechat="{e(c['wechat'])}" aria-label="Copy WeChat ID: {e(c['wechat'])}" hidden>Copy</button><span class="visually-hidden" id="wechat-copy-status" role="status"></span></div></div></section>
 </main><footer class="footer"><div><span>© 2026 Haoliang Huang · Updated November 2026</span><span>Design adapted from <a href="https://github.com/kody1126/academic-portfolio">Academic Portfolio</a>.</span><a href="#about">Back to top</a></div></footer></body></html>'''
